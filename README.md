@@ -246,7 +246,7 @@ https://www.youtube.com/watch?v=VIDEO_ID_HERE
 
 📚 **Explore the Complete HLD Masterclass Playlist:**
 
-https://www.youtube.com/playlist?list=PLAYLIST_ID_HERE
+https://www.youtube.com/playlist?list=PLYyiHwMTqsIc
 
 ---
 
