@@ -1,0 +1,7 @@
+[
+  {"id":1,"title":"Connectly Phone","description":"Demo smartphone","price":799,"discountPercentage":10,"rating":4.5,"stock":42,"brand":"Connectly","category":"smartphones","thumbnail":"https://dummyjson.com/image/200x200"},
+  {"id":2,"title":"Connectly Laptop","description":"Demo laptop","price":1299,"discountPercentage":5,"rating":4.3,"stock":18,"brand":"Connectly","category":"laptops","thumbnail":"https://dummyjson.com/image/200x200"},
+  {"id":3,"title":"Connectly Watch","description":"Demo smartwatch","price":199,"discountPercentage":8,"rating":4.1,"stock":65,"brand":"Connectly","category":"mens-watches","thumbnail":"https://dummyjson.com/image/200x200"},
+  {"id":4,"title":"Connectly Headphones","description":"Demo headphones","price":149,"discountPercentage":12,"rating":4.6,"stock":33,"brand":"Connectly","category":"smartphones","thumbnail":"https://dummyjson.com/image/200x200"},
+  {"id":5,"title":"Connectly Tablet","description":"Demo tablet","price":499,"discountPercentage":7,"rating":4,"stock":21,"brand":"Connectly","category":"tablets","thumbnail":"https://dummyjson.com/image/200x200"}
+]

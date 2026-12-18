@@ -1,0 +1,18 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Multi-user WebSocket Console</title><link rel="stylesheet" href="/demo/styles.css"></head><body>
+<h1>Multi-user WebSocket Chat</h1><nav><a href="/demo/">Demo Home</a><a href="/demo/docs.html">Protocol Guide</a></nav>
+<p>Choose one room, add as many participants as you want, then connect everyone. Every participant below joins the same room and receives the room's messages in real time.</p>
+<div class="card"><label>Conversation room <input id="room" value="conv-team-101" placeholder="e.g. support-order-101"></label><label>Add participant <input id="participant" value="Alice" placeholder="e.g. Bob"></label><button id="add">Add participant</button> <button id="connect">Connect everyone to this room</button> <button id="disconnect">Disconnect everyone</button><p id="status" class="muted">Participants: Alice</p></div>
+<div id="participants" class="grid"></div>
+<script src="https://cdn.socket.io/4.8.1/socket.io.min.js"></script><script>
+const people=[{id:'participant-1',name:'Alice',socket:null}];const root=document.querySelector('#participants');
+const room=()=>document.querySelector('#room').value.trim()||'default-room';
+function card(person){const el=document.createElement('section');el.className='card';el.id=person.id;el.innerHTML=`<h2>${person.name}</h2><p>Room: <code class="room-label">not connected</code></p><pre class="log">Waiting...</pre><input class="message" value="Hello from ${person.name}"><button class="send">Send as ${person.name}</button>`;el.querySelector('.send').onclick=()=>send(person);root.appendChild(el);}
+function updateStatus(text){document.querySelector('#status').textContent=text;}
+function write(person,value){const log=document.querySelector(`#${person.id} .log`);if(log)log.textContent+=`\n${typeof value==='string'?value:JSON.stringify(value,null,2)}`;}
+function connect(person){person.socket=io();person.socket.on('connect',()=>{person.socket.emit('chat.join',{conversationId:room()});document.querySelector(`#${person.id} .room-label`).textContent=room();write(person,`Connected: ${person.socket.id}`)});person.socket.on('chat.message',payload=>write(person,payload));person.socket.on('connect_error',error=>write(person,`Connection error: ${error.message}`));}
+function send(person){if(!person.socket?.connected)return write(person,'Connect everyone first.');const message=document.querySelector(`#${person.id} .message`).value;person.socket.emit('chat.message',{conversationId:room(),sender:person.name,message});}
+document.querySelector('#add').onclick=()=>{const input=document.querySelector('#participant'),name=input.value.trim();if(!name)return;const id=`participant-${people.length+1}`;people.push({id,name,socket:null});card(people.at(-1));input.value='';updateStatus(`Participants: ${people.map(p=>p.name).join(', ')}`)};
+document.querySelector('#connect').onclick=()=>{people.forEach(p=>p.socket?.disconnect());people.forEach(connect);updateStatus(`Connected ${people.length} participants in room: ${room()}`)};
+document.querySelector('#disconnect').onclick=()=>{people.forEach(p=>p.socket?.disconnect());updateStatus(`Disconnected. Participants: ${people.map(p=>p.name).join(', ')}`)};
+card(people[0]);
+</script></body></html>

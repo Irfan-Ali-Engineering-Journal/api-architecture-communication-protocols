@@ -1,0 +1,5 @@
+<!doctype html><html><head><meta charset="utf-8"><title>SSE Console</title><link rel="stylesheet" href="/demo/styles.css"></head><body>
+<h1>Server-Sent Events Console</h1><nav><a href="/demo/">Demo Home</a><a href="/demo/docs.html">Protocol Guide</a></nav>
+<p>One-way server-to-browser order tracking using the native <code>EventSource</code> API.</p><label>Order ID <input id="order" value="order-101"></label><button id="start">Start stream</button><button id="stop">Stop stream</button><pre id="output">Ready.</pre>
+<script>let source;const out=document.querySelector('#output');document.querySelector('#start').onclick=()=>{if(source)source.close();out.textContent='Connecting...';source=new EventSource(`/api/v1/orders/${encodeURIComponent(document.querySelector('#order').value)}/events`);source.addEventListener('order.status',e=>out.textContent+=`\n${e.lastEventId} ${e.data}`);source.onerror=()=>out.textContent+='\nStream closed or unavailable.'};document.querySelector('#stop').onclick=()=>{source?.close();out.textContent+='\nStopped.'};</script>
+</body></html>
