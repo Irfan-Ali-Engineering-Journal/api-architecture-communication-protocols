@@ -7,7 +7,7 @@ This repository demonstrates how modern applications use different API styles an
 It is the practical code repository for **Episode 06 of the System Design HLD Masterclass** on my YouTube channel, **Irfan Ali - Engineering Journal**.
 
 🎥 **Watch the Episode:** https://www.youtube.com/watch?v=VIDEO_ID_HERE  
-📚 **Complete HLD Masterclass Playlist:** https://www.youtube.com/playlist?list=PLAYLIST_ID_HERE
+📚 **Complete HLD Masterclass Playlist:** https://www.youtube.com/playlist?list=PLYyiHwMTqsIc
 
 ---
 

@@ -28,7 +28,7 @@ Compatibility example: `GET http://localhost:3000/api/v2/products/1` adds `disco
 | GET | `/orders/:id` | `curl http://localhost:3000/api/v1/orders/order-101` |
 | POST | `/payments` | see idempotency example below |
 | GET | `/orders/:id/events` | `curl -N http://localhost:3000/api/v1/orders/order-101/events` |
-| POST | `/api/v1/grpc/payments` | Browser bridge for the gRPC demo page |
+| POST | `/grpc/payments` | Browser bridge for the gRPC demo page |
 
 Pagination supports offset parameters (`limit`, `skip`) and a stable ID cursor (`limit`, `cursor`). Responses include `meta.nextCursor` when another page exists.
 
@@ -62,14 +62,14 @@ For multiple live participants, use `http://localhost:3000/demo/websocket.html`.
 
 ## Swagger
 
-Open `http://localhost:3000/api/docs` for the generated REST contract.
+Open `http://localhost:3000/api/docs` for the generated REST contract. Payment and order operations include request examples in Swagger; use the optional `Idempotency-Key` header when testing payments.
 
 Swagger intentionally contains HTTP endpoints only. Use the interactive protocol hub for GraphQL, WebSockets, SSE, and gRPC.
 
 ## gRPC
 
 Terminal 1: `npm run start:grpc`  
-Terminal 2: use `src/grpc/grpc-client.ts` from a small ts-node script or grpcurl if installed:
+Terminal 2: keep the HTTP app running with `npm run start:dev`, then use the browser console or `grpcurl`:
 
 ```bash
 grpcurl -plaintext -d '{"orderId":"order-101","amount":799,"currency":"PKR"}' \
